@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏆 Leaderboard - Jugaad Junction</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background-color: #faf2e4;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #facc15;
+      color: #000;
+      padding: 1rem 2rem;
+      border-bottom: 4px dashed #e11d48;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      color: #000;
+      border-bottom: 2px dotted transparent;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      border-color: #e11d48;
+    }
+
+    .leaderboard-section {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .leaderboard-section h2 {
+      font-size: 2.2rem;
+      color: #e11d48;
+      margin-bottom: 0.5rem;
+    }
+
+    .leaderboard-table {
+      max-width: 800px;
+      margin: 2rem auto;
+      border-collapse: collapse;
+      width: 95%;
+      background-color: #fffdf5;
+      border: 2px dashed #f59e0b;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 1rem;
+      border-bottom: 2px dotted #ddd;
+      text-align: center;
+    }
+
+    .leaderboard-table th {
+      background-color: #fde68a;
+      color: #000;
+    }
+
+    .leaderboard-table tr:nth-child(odd) {
+      background-color: #fff8dc;
+    }
+
+    .leaderboard-table tr:nth-child(even) {
+      background-color: #fff;
+    }
+
+    .rank {
+      font-weight: bold;
+      color: #e11d48;
+    }
+
+    .topper {
+      background-color: #fef08a !important;
+      border: 2px solid #e11d48;
+    }
+
+    .badge {
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 1.5rem;
+      background-color: #facc15;
+      border-top: 4px dashed #e11d48;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛠️ JUGAAD JUNCTION</h1>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'post' %}">Post Dikkat</a>
+      <a href="{% url 'explore' %}">Explore</a>
+      <a href="{% url 'profile' %}">Profile</a>
+    </nav>
+  </header>
+
+  <section class="leaderboard-section">
+    <h2>🏆 Top Jugaadu Members</h2>
+    <p>Yeh rahe hamare sabse zyada mind-blowing jugaads wale log! 💡🔥</p>
+  </section>
+
+  <table class="leaderboard-table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>User</th>
+        <th>Jugaads Posted</th>
+        <th>Genius Votes 💡</th>
+        <th>Badge</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="topper">
+        <td class="rank">#1</td>
+        <td>Vishal Bhai</td>
+        <td>42</td>
+        <td>312</td>
+        <td class="badge">🚀 Jugaad Legend</td>
+      </tr>
+      <tr>
+        <td class="rank">#2</td>
+        <td>ChaiCoder</td>
+        <td>35</td>
+        <td>280</td>
+        <td class="badge">🧠 Hack Guru</td>
+      </tr>
+      <tr>
+        <td class="rank">#3</td>
+        <td>DesiFixer</td>
+        <td>29</td>
+        <td>198</td>
+        <td class="badge">🔧 Mechanic Mind</td>
+      </tr>
+      <tr>
+        <td class="rank">#4</td>
+        <td>CodeKachori</td>
+        <td>24</td>
+        <td>150</td>
+        <td class="badge">🥟 Snack Hacker</td>
+      </tr>
+      <tr>
+        <td class="rank">#5</td>
+        <td>JugaduJoker</td>
+        <td>21</td>
+        <td>120</td>
+        <td class="badge">😂 LOL Master</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Leaderboard auto-refresh hota hai bhai — Top pe rehne ke liye naye naye jugaad post karte raho!
+  </footer>
+
+</body>
+</html>

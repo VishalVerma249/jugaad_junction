@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🛠️ JUGAAD JUNCTION</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background-color: #faf2e4;
+      background-image: url('https://www.transparenttextures.com/patterns/notebook.png');
+      color: #222;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #facc15;
+      color: #000;
+      padding: 1rem 2rem;
+      border-bottom: 4px dashed #e11d48;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      border-bottom: 2px dotted transparent;
+    }
+
+    nav a:hover {
+      border-color: #e11d48;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #e11d48;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff8dc;
+      padding: 1.5rem;
+      border: 2px dashed #10b981;
+      border-radius: 8px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin: 3rem 0 1.5rem;
+      color: #0f172a;
+      text-decoration: underline wavy #e11d48;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 0 2rem 3rem;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #fffdf5;
+      border: 2px dashed #f59e0b;
+      padding: 1.2rem;
+      width: 320px;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .card .problem {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #e11d48;
+    }
+
+    .card .solution {
+      padding-left: 1rem;
+      border-left: 3px solid #10b981;
+      margin-bottom: 0.5rem;
+    }
+
+    .reactions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .reactions button {
+      background: #e2e8f0;
+      border: 2px dotted #000;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .reactions button:hover {
+      background-color: #fcd34d;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 1.5rem;
+      background-color: #facc15;
+      border-top: 4px dashed #e11d48;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛠️ JUGAAD JUNCTION</h1>
+    <nav>
+      <a href="{% url 'leaderboard' %}">Leaderboard</a>
+      <a href="{% url 'post' %}">Post Dikkat</a>
+      <a href="{% url 'explore' %}">Explore</a>
+      <a href="{% url 'login' %}">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Desi Problems? Desi Solutions!</h2>
+    <p>Yeh koi fancy Silicon Valley app nahi bhai, yeh hai asli B.Tech waalo ka jugaadu junction.  
+    Problem likho, aur desi dimaag wale bhai log batayenge life-saving hack.  
+    Coding se leke chai tak — yahan sabka Jugaad milta hai 🔧💡</p>
+  </section>
+
+  <h3 class="section-title">🔥 Trending Jugaads</h3>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="problem">💔 Problem: "Breakup ho gaya, dard ho raha"</div>
+      <div class="solution">💡 Jugaad: "Bhai maggie bana, hostel wali chai le, aur GitHub profile update kar!"</div>
+      <div class="reactions">
+        <button>😂 Funny (40)</button>
+        <button>💡 Genius (28)</button>
+        <button>👍 Agree (35)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">👖 Problem: "Jeans me chewing gum chipak gayi"</div>
+      <div class="solution">💡 Jugaad: "Ice maar bhai! Thanda kar, gum hard hoga aur nikal jaayega!"</div>
+      <div class="reactions">
+        <button>💡 Genius (58)</button>
+        <button>👍 Agree (39)</button>
+        <button>❌ Bakwaas (3)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">☕ Problem: "Subah uth nahi paata alarm se"</div>
+      <div class="solution">💡 Jugaad: "Phone ko balti me rakh do. Budget waterfall alarm ban gaya 😂"</div>
+      <div class="reactions">
+        <button>😂 Funny (72)</button>
+        <button>💡 Genius (50)</button>
+        <button>❌ Bakwaas (1)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">📱 Problem: "Phone ka charger bhool gaya"</div>
+      <div class="solution">💡 Jugaad: "WhatsApp Web chalao. Dusre ke phone se OTP le lo. Chill!"</div>
+      <div class="reactions">
+        <button>👍 Agree (66)</button>
+        <button>😂 Funny (35)</button>
+        <button>💡 Genius (44)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">👔 Problem: "Interview se pehle button tut gaya!"</div>
+      <div class="solution">💡 Jugaad: "Stapler use kar bhai. Confidence rakho, koi pakad nahi paayega!"</div>
+      <div class="reactions">
+        <button>💡 Genius (99)</button>
+        <button>👍 Agree (70)</button>
+        <button>😂 Funny (47)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">🧻 Problem: "Toilet ka flush nahi chal raha!"</div>
+      <div class="solution">💡 Jugaad: "Do mug paani maaro, budget flush ho gaya bhai!"</div>
+      <div class="reactions">
+        <button>😂 Funny (50)</button>
+        <button>💡 Genius (20)</button>
+        <button>❌ Bakwaas (4)</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Made in Hostel | Coded with 😂 by Vishal Bhai  
+  </footer>
+
+  <!-- 🔻 Simple JS for live emoji counter -->
+  <script>
+    function updateReaction(button) {
+      const text = button.innerText;
+      const match = text.match(/(.*)\((\d+)\)/);
+      if (match) {
+        const label = match[1].trim(); // "😂 Funny"
+        const count = parseInt(match[2]); // number part
+        button.innerText = `${label} (${count + 1})`;
+      }
+    }
+
+    document.querySelectorAll('.reactions button').forEach(btn => {
+      btn.addEventListener('click', () => updateReaction(btn));
+    });
+  </script>
+
+</body>
+</html>

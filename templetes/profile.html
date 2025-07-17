@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>👤 My Jugaads - Jugaad Junction</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background-color: #faf2e4;
+      background-image: none;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #facc15;
+      color: #000;
+      padding: 1rem 2rem;
+      border-bottom: 4px dashed #e11d48;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      border-bottom: 2px dotted transparent;
+    }
+
+    nav a:hover {
+      border-color: #e11d48;
+    }
+
+    .profile-section {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .profile-section h2 {
+      font-size: 2rem;
+      color: #e11d48;
+      margin-bottom: 0.5rem;
+    }
+
+    .username {
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.6rem;
+      margin: 2rem 0 1.5rem;
+      color: #0f172a;
+      text-decoration: underline wavy #e11d48;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 0 2rem 3rem;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #fffdf5;
+      border: 2px dashed #f59e0b;
+      padding: 1.2rem;
+      width: 320px;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .card .problem {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #e11d48;
+    }
+
+    .card .solution {
+      padding-left: 1rem;
+      border-left: 3px solid #10b981;
+      margin-bottom: 0.5rem;
+    }
+
+    .reactions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .reactions button {
+      background: #e2e8f0;
+      border: 2px dotted #000;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .reactions button:hover {
+      background-color: #fcd34d;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 1.5rem;
+      background-color: #facc15;
+      border-top: 4px dashed #e11d48;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛠️ JUGAAD JUNCTION</h1>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'post' %}">Post Dikkat</a>
+      <a href="{% url 'explore' %}">Explore</a>
+      <a href="#">Logout</a>
+    </nav>
+  </header>
+
+  <section class="profile-section">
+    <h2>👤 Vishal Bhai</h2>
+    <div class="username">Level: Jugaad Master 🚀 | Total Jugaads: 6</div>
+  </section>
+
+  <h3 class="section-title">🧠 My Legendary Jugaads</h3>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="problem">💻 Problem: "Old laptop is super slow"</div>
+      <div class="solution">💡 Jugaad: "Boot it with Linux USB. Light + Fast + Hacker Vibe!"</div>
+      <div class="reactions">
+        <button>💡 Genius (22)</button>
+        <button>👍 Agree (15)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">📱 Problem: "Charger pin broken inside phone"</div>
+      <div class="solution">💡 Jugaad: "Use toothpick + feviquick combo to pull it out safely!"</div>
+      <div class="reactions">
+        <button>😂 Funny (5)</button>
+        <button>💡 Genius (30)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">🎧 Problem: "Earphones tangle every time"</div>
+      <div class="solution">💡 Jugaad: "Use binder clip and wind like spaghetti 🍝"</div>
+      <div class="reactions">
+        <button>👍 Agree (18)</button>
+        <button>💡 Genius (11)</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Made in Hostel | Vishal Bhai ke Jugaads se inspired  
+  </footer>
+
+</body>
+</html>
