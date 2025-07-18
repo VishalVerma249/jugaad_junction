@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'post.apps.PostConfig',
     'explore.apps.ExploreConfig',
     'leaderboard.apps.LeaderboardConfig',
-    'userprofile.apps.UserprofileConfig'
+    'userprofile.apps.UserprofileConfig',
+    'accounts.apps.AccountsConfig'
 ]
 
 MIDDLEWARE = [

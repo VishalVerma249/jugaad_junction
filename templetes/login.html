@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Login - Jugaad Junction</title>
@@ -15,7 +16,8 @@
 
     body {
       font-family: 'Comic Neue', cursive;
-      background-color: #faf2e4; /* Just plain background color */
+      background-color: #faf2e4;
+      /* Just plain background color */
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -140,40 +142,68 @@
       z-index: 1;
     }
 
-    .floating-word:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
-    .floating-word:nth-child(2) { bottom: 20%; right: 10%; animation-delay: 2s; }
-    .floating-word:nth-child(3) { top: 50%; left: 40%; animation-delay: 4s; }
+    .floating-word:nth-child(1) {
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .floating-word:nth-child(2) {
+      bottom: 20%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+
+    .floating-word:nth-child(3) {
+      top: 50%;
+      left: 40%;
+      animation-delay: 4s;
+    }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-15px) rotate(2deg); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(2deg);
+      }
     }
 
     @media (max-width: 500px) {
       .comic-box {
         padding: 1.5rem;
       }
+
       .comic-header {
         font-size: 2rem;
       }
+
       .floating-word {
         font-size: 2rem;
       }
     }
   </style>
 </head>
+
 <body>
 
   <div class="floating-word">💣 BAM!</div>
   <div class="floating-word">🤣 LOL!</div>
   <div class="floating-word">⚡ ZAP!</div>
+  {% if error %}
+  <p style="color: green; font-weight: bold;">{{ error }}</p>
+  {% endif %}
 
   <div class="comic-box">
     <div class="comic-header">Login Jugaadu!</div>
 
-    <form>
-      <input type="text" placeholder="Enter Jugaadu Username 🔧" required>
-      <input type="password" placeholder="Desi Password 🧠" required>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Enter Jugaadu Username 🔧" required>
+      <input type="password" name="password" placeholder="Desi Password 🧠" required>
       <button class="comic-btn">LOGIN 🚀</button>
     </form>
 
@@ -182,9 +212,10 @@
     </div>
 
     <div class="comic-links">
-      Not a member? <a href="#">Register Now 💥</a>
+      Not a member? <a href="{% url 'signup' %}">Register Now 💥</a>
     </div>
   </div>
 
 </body>
+
 </html>

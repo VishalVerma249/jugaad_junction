@@ -2,9 +2,11 @@ from django.shortcuts import render,redirect,get_object_or_404
 from post.models import PostProblem
 from explore.models import Jugaads
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
-
+#========================read=======================
+@login_required
 def explore(request):
     problems=PostProblem.objects.all().order_by('-date')
     return render(request,"explore.html",{'problems':problems})
