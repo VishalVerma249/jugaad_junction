@@ -3,6 +3,7 @@ from post.models import PostProblem
 from explore.models import Jugaads
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
 
 # Create your views here.
 #========================read=======================
@@ -10,14 +11,19 @@ from django.contrib.auth.decorators import login_required
 def explore(request):
     problems=PostProblem.objects.all().order_by('-date')
     return render(request,"explore.html",{'problems':problems})
-# def postsolution(request,problem_id):
-    # problem=get_object_or_404(PostProblem,id=problem_id)
-    # if request.method=="POST":
-    #    content= request.POST.get("solution")
-    #    if content:
-        #    Jugaads.objects.create(content=content,problem_id=problem.id)
-        #    messages.SUCCESS(request,"✅ 🫡 Thank you bhai juggad btane ke liye.")
-    # return redirect('explore')
+def postsolution(request,problem_id):
+    problem=get_object_or_404(PostProblem,id=problem_id)
+    if request.method=="POST":
+       content= request.POST.get("solution")
+       if content:
+            Jugaads.objects.create(
+                problem=problem,
+                content=content,
+                user=request.user,
+                problem_id=problem.id
+                )
+            messages.success(request,"✅ 🫡 Thank you bhai juggad btane ke liye.")
+    return redirect('explore')
 
 #===============================delete problem===========================
 def delete_problem(request,problem_id):

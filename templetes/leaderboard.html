@@ -28,6 +28,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     header h1 {
@@ -36,8 +37,14 @@
       color: #0f172a;
     }
 
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
     nav a {
-      margin-left: 1rem;
       text-decoration: none;
       font-weight: bold;
       color: #000;
@@ -50,7 +57,7 @@
     }
 
     .leaderboard-section {
-      padding: 2rem;
+      padding: 2rem 1rem;
       text-align: center;
     }
 
@@ -60,18 +67,25 @@
       margin-bottom: 0.5rem;
     }
 
+    .leaderboard-section p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
     .leaderboard-table {
+      width: 95%;
       max-width: 800px;
       margin: 2rem auto;
       border-collapse: collapse;
-      width: 95%;
       background-color: #fffdf5;
       border: 2px dashed #f59e0b;
       border-radius: 10px;
       overflow: hidden;
     }
 
-    .leaderboard-table th, .leaderboard-table td {
+    .leaderboard-table th,
+    .leaderboard-table td {
       padding: 1rem;
       border-bottom: 2px dotted #ddd;
       text-align: center;
@@ -107,9 +121,39 @@
     footer {
       text-align: center;
       font-size: 0.9rem;
-      padding: 1.5rem;
+      padding: 1.5rem 1rem;
       background-color: #facc15;
       border-top: 4px dashed #e11d48;
+    }
+
+    /* Responsive Table */
+    @media (max-width: 600px) {
+      .leaderboard-table thead {
+        display: none;
+      }
+
+      .leaderboard-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        background: #fff;
+        border: 2px dashed #f59e0b;
+        border-radius: 10px;
+        overflow: hidden;
+        padding: 1rem;
+      }
+
+      .leaderboard-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: none;
+      }
+
+      .leaderboard-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #0f172a;
+      }
     }
   </style>
 </head>
@@ -118,10 +162,10 @@
   <header>
     <h1>🛠️ JUGAAD JUNCTION</h1>
     <nav>
-      <a href="{% url 'home' %}">Home</a>
-      <a href="{% url 'post' %}">Post Dikkat</a>
-      <a href="{% url 'explore' %}">Explore</a>
-      <a href="{% url 'profile' %}">Profile</a>
+      <a href="{% url 'home' %}">🏠 Home</a>
+      <a href="{% url 'post' %}">🛠️ Post</a>
+      <a href="{% url 'explore' %}">🔍 Explore</a>
+      <a href="{% url 'profile' %}">👤 Profile</a>
     </nav>
   </header>
 
@@ -142,39 +186,39 @@
     </thead>
     <tbody>
       <tr class="topper">
-        <td class="rank">#1</td>
-        <td>Vishal Bhai</td>
-        <td>42</td>
-        <td>312</td>
-        <td class="badge">🚀 Jugaad Legend</td>
+        <td data-label="Rank" class="rank">#1</td>
+        <td data-label="User">Vishal Bhai</td>
+        <td data-label="Jugaads">42</td>
+        <td data-label="Votes">312</td>
+        <td data-label="Badge" class="badge">🚀 Jugaad Legend</td>
       </tr>
       <tr>
-        <td class="rank">#2</td>
-        <td>ChaiCoder</td>
-        <td>35</td>
-        <td>280</td>
-        <td class="badge">🧠 Hack Guru</td>
+        <td data-label="Rank" class="rank">#2</td>
+        <td data-label="User">ChaiCoder</td>
+        <td data-label="Jugaads">35</td>
+        <td data-label="Votes">280</td>
+        <td data-label="Badge" class="badge">🧠 Hack Guru</td>
       </tr>
       <tr>
-        <td class="rank">#3</td>
-        <td>DesiFixer</td>
-        <td>29</td>
-        <td>198</td>
-        <td class="badge">🔧 Mechanic Mind</td>
+        <td data-label="Rank" class="rank">#3</td>
+        <td data-label="User">DesiFixer</td>
+        <td data-label="Jugaads">29</td>
+        <td data-label="Votes">198</td>
+        <td data-label="Badge" class="badge">🔧 Mechanic Mind</td>
       </tr>
       <tr>
-        <td class="rank">#4</td>
-        <td>CodeKachori</td>
-        <td>24</td>
-        <td>150</td>
-        <td class="badge">🥟 Snack Hacker</td>
+        <td data-label="Rank" class="rank">#4</td>
+        <td data-label="User">CodeKachori</td>
+        <td data-label="Jugaads">24</td>
+        <td data-label="Votes">150</td>
+        <td data-label="Badge" class="badge">🥟 Snack Hacker</td>
       </tr>
       <tr>
-        <td class="rank">#5</td>
-        <td>JugaduJoker</td>
-        <td>21</td>
-        <td>120</td>
-        <td class="badge">😂 LOL Master</td>
+        <td data-label="Rank" class="rank">#5</td>
+        <td data-label="User">JugaduJoker</td>
+        <td data-label="Jugaads">21</td>
+        <td data-label="Votes">120</td>
+        <td data-label="Badge" class="badge">😂 LOL Master</td>
       </tr>
     </tbody>
   </table>

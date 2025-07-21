@@ -135,6 +135,42 @@
       background-color: #facc15;
       border-top: 4px dashed #e11d48;
     }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        margin-top: 1rem;
+      }
+
+      nav a {
+        margin: 0.5rem 0;
+        padding: 0.5rem;
+        border-bottom: 1px dashed #e11d48;
+      }
+
+      nav.show {
+        display: flex;
+      }
+    }
   </style>
 </head>
 
@@ -142,7 +178,8 @@
 
   <header>
     <h1>🛠️ JUGAAD JUNCTION</h1>
-    <nav>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav id="navbar">
       <a href="{% url 'leaderboard' %}">🏆Leaderboard</a>
       <a href="{% url 'post' %}">🛠️Post Dikkat</a>
       <a href="{% url 'explore' %}">🔍Explore</a>
@@ -151,11 +188,11 @@
       <a href="{% url 'logout' %}">🚪 Logout</a>
       {% else %}
       <a href="{% url 'login' %}">🔓Login</a>
-      <a href="{% url 'signup' %}"> 🤝Signup</a>
+      <a href="{% url 'signup' %}">🤝Signup</a>
       {% endif %}
     </nav>
-    </nav>
   </header>
+
 
   <section class="hero">
     <h2>Desi Problems? Desi Solutions!</h2>
@@ -249,6 +286,10 @@
     document.querySelectorAll('.reactions button').forEach(btn => {
       btn.addEventListener('click', () => updateReaction(btn));
     });
+    function toggleMenu() {
+      const navbar = document.getElementById('navbar');
+      navbar.classList.toggle('show');
+    }
   </script>
 
 </body>

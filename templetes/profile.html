@@ -126,7 +126,8 @@
 
     footer {
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 1rem;
+
       padding: 1.5rem;
       background-color: #facc15;
       border-top: 4px dashed #e11d48;
@@ -141,50 +142,34 @@
       <a href="{% url 'home' %}">Home</a>
       <a href="{% url 'post' %}">Post Dikkat</a>
       <a href="{% url 'explore' %}">Explore</a>
-      <a href="#">Logout</a>
+      <a href="{% url 'logout' %}">Logout</a>
     </nav>
   </header>
 
   <section class="profile-section">
-    <h2>👤 Vishal Bhai</h2>
-    <div class="username">Level: Jugaad Master 🚀 | Total Jugaads: 6</div>
+    <h2>👤 {{ user.username }}</h2>
+    <div class="username">Level: Jugaad Master 🚀 | Total Jugaads:  {{ problems.count }}</div>
   </section>
 
-  <h3 class="section-title">🧠 My Legendary Jugaads</h3>
+  <h3 class="section-title">🧠 My Legendary Problems</h3>
 
   <div class="cards">
-
+    {% for p in problems %}
     <div class="card">
-      <div class="problem">💻 Problem: "Old laptop is super slow"</div>
-      <div class="solution">💡 Jugaad: "Boot it with Linux USB. Light + Fast + Hacker Vibe!"</div>
+      <div class="problem">💻 Problem: "{{ p.title }}"</div>
+      <div class="solution">💡 Jugaad: "{{ p.description }}"</div>
       <div class="reactions">
-        <button>💡 Genius (22)</button>
-        <button>👍 Agree (15)</button>
+        <button>💡 Genius (10)</button>
+        <button>👍 Agree (6)</button>
       </div>
     </div>
-
-    <div class="card">
-      <div class="problem">📱 Problem: "Charger pin broken inside phone"</div>
-      <div class="solution">💡 Jugaad: "Use toothpick + feviquick combo to pull it out safely!"</div>
-      <div class="reactions">
-        <button>😂 Funny (5)</button>
-        <button>💡 Genius (30)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="problem">🎧 Problem: "Earphones tangle every time"</div>
-      <div class="solution">💡 Jugaad: "Use binder clip and wind like spaghetti 🍝"</div>
-      <div class="reactions">
-        <button>👍 Agree (18)</button>
-        <button>💡 Genius (11)</button>
-      </div>
-    </div>
-
+    {% empty %}
+    <p>No jugaads posted yet!</p>
+    {% endfor %}
   </div>
 
   <footer>
-    Made in Hostel | Vishal Bhai ke Jugaads se inspired  
+    Made by Vishal | D K bhaiya ki dua se 
   </footer>
 
 </body>

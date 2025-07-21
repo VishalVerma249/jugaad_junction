@@ -15,7 +15,8 @@ def postjugad(request):
         #creating an object
         newProblem=PostProblem(
             title=title,
-            description=description
+            description=description,
+            user=request.user
         )
         newProblem.save()
         return redirect('explore')
