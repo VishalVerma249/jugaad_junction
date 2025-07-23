@@ -22,7 +22,7 @@
   header {
     background-color: #facc15;
     color: #000;
-    padding: 1.5rem 1rem;
+    padding: 1rem 2rem;
     border-bottom: 4px dashed #e11d48;
     display: flex;
     justify-content: space-between;
@@ -30,7 +30,7 @@
   }
 
   header h1 {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     font-weight: bold;
     color: #0f172a;
   }
@@ -47,8 +47,19 @@
     border-color: #e11d48;
   }
 
+  .menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000;
+  }
+
   main {
     padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
   }
 
   h1 {
@@ -171,14 +182,19 @@
     background-color: #3b82f6;
   }
 
-  @media (max-width: 600px) {
+  /* Mobile Styles */
+  @media (max-width: 768px) {
     header {
       flex-wrap: wrap;
     }
 
+    .menu-toggle {
+      display: block;
+    }
+
     nav {
       width: 100%;
-      display: flex;
+      display: none;
       flex-direction: column;
       margin-top: 1rem;
     }
@@ -187,6 +203,10 @@
       margin: 0.5rem 0;
       padding: 0.5rem;
       border-bottom: 1px dashed #e11d48;
+    }
+
+    nav.show {
+      display: flex;
     }
 
     main {
@@ -199,7 +219,6 @@
 
     h1 {
       font-size: 1.6rem;
-      padding-top: 2rem;
       margin-top: 1rem;
     }
 
@@ -225,6 +244,16 @@
       padding: 0.4rem 0.8rem;
     }
   }
+
+  @media (max-width: 480px) {
+    header h1 {
+      font-size: 1.2rem;
+    }
+    
+    nav a {
+      font-size: 0.85rem;
+    }
+  }
 </style>
 
 </head>
@@ -233,15 +262,16 @@
 
   <header>
     <h1>🛠️ JUGAAD JUNCTION</h1>
-    <nav>
-      <a href="{% url 'leaderboard' %}">🏆Leaderboard</a>
-      <a href="{% url 'post' %}">🛠️Post Dikkat</a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav id="navbar">
+      <a href="{% url 'leaderboard' %}">🏆 Leaderboard</a>
+      <a href="{% url 'post' %}">🛠️ Post Dikkat</a>
       {% if user.is_authenticated %}
       <a href="{% url 'profile' %}">👤 Profile</a>
       <a href="{% url 'logout' %}">🚪 Logout</a>
       {% else %}
-      <a href="{% url 'login' %}">🔓Login</a>
-      <a href="{% url 'signup' %}">🤝Signup</a>
+      <a href="{% url 'login' %}">🔓 Login</a>
+      <a href="{% url 'signup' %}">🤝 Signup</a>
       {% endif %}
     </nav>
   </header>
@@ -254,58 +284,67 @@
   </div>
   {% endif %}
 
-  <h1>📋 Desi Problems + Your Jugaads</h1>
+  <main>
+    <h1>📋 Desi Problems + Your Jugaads</h1>
 
-  {% for content in problems %}
-  <div class="problem-card">
-    <div class="problem">{{ content.title }} Problem: {{ content.description }} 😩</div>
-    <div class="posted-date">📅 {{ content.date|date:"F j, Y, g:i a" }}</div>
-    <div>🌟 Mood: {{ content.title }}</div>
+    {% for content in problems %}
+    <div class="problem-card">
+      <div class="problem">{{ content.title }} Problem: {{ content.description }} 😩</div>
+      <div class="posted-date">📅 {{ content.date|date:"F j, Y, g:i a" }}</div>
+      <div>🌟 Mood: {{ content.title }}</div>
 
-    <div class="jugaad-list">
-      {% if content.jugaads.all %}
-      {% for jugaad in content.jugaads.all %}
-      <div class="jugaad">
-        <h4> 💡Desi Jugaad:</h4>
-        {{ jugaad.content }}
-        <div class="reaction-buttons">
-          <button>😂</button>
-          <button>💡</button>
-          <button>👍</button>
-          <button>❌</button>
+      <div class="jugaad-list">
+        {% if content.jugaads.all %}
+        {% for jugaad in content.jugaads.all %}
+        <div class="jugaad">
+          <h4> 💡Desi Jugaad:</h4>
+          {{ jugaad.content }}
+          <div class="reaction-buttons">
+            <button>😂</button>
+            <button>💡</button>
+            <button>👍</button>
+            <button>❌</button>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="jugaad">
+          <h4>Desi Jugaad:</h4>
+          Koi solution post nahi hui ab tak 😐
+          <div class="reaction-buttons">
+            <button>😂</button>
+            <button>💡</button>
+            <button>👍</button>
+            <button>❌</button>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="problem-actions">
+          <a href="{% url 'delete_problem' content.id  %}" class="delete">🗑️ Delete Problem</a>
+          <a href="{% url 'update_problem' content.id %}" class="edit">✏️ Edit Problem</a>
         </div>
       </div>
-      {% endfor %}
-      {% else %}
-      <div class="jugaad">
-        <h4>Desi Jugaad:</h4>
-        Koi solution post nahi hui ab tak 😐
-        <div class="reaction-buttons">
-          <button>😂</button>
-          <button>💡</button>
-          <button>👍</button>
-          <button>❌</button>
-        </div>
-      </div>
+
+      {% if user.is_authenticated %}
+      <form class="jugaad-form" method="POST" action="{% url 'add_jugaad' content.id %}">
+        {% csrf_token %}
+        <textarea name="solution" rows="2" placeholder="Apna desi jugaad yaha likho..." required></textarea>
+        <button type="submit">Post Jugaad</button>
+      </form>
       {% endif %}
-
-      <div class="problem-actions">
-        <a href="{% url 'delete_problem' content.id  %}" class="delete">🗑️ Delete Problem</a>
-        <a href="{% url 'update_problem' content.id %}" class="edit">✏️ Edit Problem</a>
-      </div>
     </div>
+    {% empty %}
+    <p style="text-align:center; font-size: 1.2rem;">Koi problem post nahi hui ab tak 😐</p>
+    {% endfor %}
+  </main>
 
-    {% if user.is_authenticated %}
-    <form class="jugaad-form" method="POST" action="{% url 'add_jugaad' content.id %}">
-      {% csrf_token %}
-      <textarea name="solution" rows="2" placeholder="Apna desi jugaad yaha likho..." required></textarea>
-      <button type="submit">Post Jugaad</button>
-    </form>
-    {% endif %}
-  </div>
-  {% empty %}
-  <p style="text-align:center; font-size: 1.2rem;">Koi problem post nahi hui ab tak 😐</p>
-  {% endfor %}
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById('navbar');
+      navbar.classList.toggle('show');
+    }
+  </script>
 
 </body>
 

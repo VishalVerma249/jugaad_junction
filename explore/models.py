@@ -7,4 +7,4 @@ class Jugaads(models.Model):
     user=models.ForeignKey(User,on_delete=models.CASCADE)# kon user solution post kar rha he 
     content=models.TextField()# kya solution post kar rha he 
     jugaadpostTime=models.DateTimeField(auto_now_add=True)# kab solution post kar rha he 
-
+#========emoji ke reaction ke liye ===========

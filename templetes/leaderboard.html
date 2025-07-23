@@ -185,42 +185,42 @@
       </tr>
     </thead>
     <tbody>
-      <tr class="topper">
-        <td data-label="Rank" class="rank">#1</td>
-        <td data-label="User">Vishal Bhai</td>
-        <td data-label="Jugaads">42</td>
-        <td data-label="Votes">312</td>
-        <td data-label="Badge" class="badge">🚀 Jugaad Legend</td>
-      </tr>
+        {% for user in leader %}
       <tr>
-        <td data-label="Rank" class="rank">#2</td>
-        <td data-label="User">ChaiCoder</td>
-        <td data-label="Jugaads">35</td>
-        <td data-label="Votes">280</td>
-        <td data-label="Badge" class="badge">🧠 Hack Guru</td>
+        <td>#{{ forloop.counter }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.jugaad_count }}</td>
+        <td>
+          {% if forloop.counter == 1 %} 312
+          {% elif forloop.counter == 2 %} 280
+          {% elif forloop.counter == 3 %} 198
+          {% elif forloop.counter == 4 %} 150
+          {% elif forloop.counter == 5 %} 120
+          {% elif forloop.counter == 6 %} 100
+          {% elif forloop.counter == 7 %} 90
+          {% elif forloop.counter == 8 %} 80
+          {% elif forloop.counter == 9 %} 70
+          {% elif forloop.counter == 10 %} 60
+          {% else %} 50
+          {% endif %}
+        </td>
+        <td>
+          {% if forloop.counter == 1 %} 🚀 Jugaad Legend
+          {% elif forloop.counter == 2 %} 🧠 Hack Guru
+          {% elif forloop.counter == 3 %} 🔧 Mechanic Mind
+          {% elif forloop.counter == 4 %} 🥟 Snack Hacker
+          {% elif forloop.counter == 5 %} 😂 LOL Master
+          {% elif forloop.counter == 6 %} ⚙️ Street Engineer
+          {% elif forloop.counter == 7 %} 🛠️ Repair Ruler
+          {% elif forloop.counter == 8 %} 🧃 Chilled Coder
+          {% elif forloop.counter == 9 %} 🔋 Backup Boss
+          {% elif forloop.counter == 10 %} 💡 Lite Hacker
+          {% else %} 👨‍💻 Jugadu
+          {% endif %}
+        </td>
       </tr>
-      <tr>
-        <td data-label="Rank" class="rank">#3</td>
-        <td data-label="User">DesiFixer</td>
-        <td data-label="Jugaads">29</td>
-        <td data-label="Votes">198</td>
-        <td data-label="Badge" class="badge">🔧 Mechanic Mind</td>
-      </tr>
-      <tr>
-        <td data-label="Rank" class="rank">#4</td>
-        <td data-label="User">CodeKachori</td>
-        <td data-label="Jugaads">24</td>
-        <td data-label="Votes">150</td>
-        <td data-label="Badge" class="badge">🥟 Snack Hacker</td>
-      </tr>
-      <tr>
-        <td data-label="Rank" class="rank">#5</td>
-        <td data-label="User">JugaduJoker</td>
-        <td data-label="Jugaads">21</td>
-        <td data-label="Votes">120</td>
-        <td data-label="Badge" class="badge">😂 LOL Master</td>
-      </tr>
-    </tbody>
+    {% endfor %}
+  </tbody>
   </table>
 
   <footer>

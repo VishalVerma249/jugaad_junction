@@ -204,68 +204,21 @@
   <h3 class="section-title">🔥 Trending Jugaads</h3>
 
   <div class="cards">
-
+    {% for jugaad in jugaads %}
     <div class="card">
-      <div class="problem">💔 Problem: "Breakup ho gaya, dard ho raha"</div>
-      <div class="solution">💡 Jugaad: "Bhai maggie bana, hostel wali chai le, aur GitHub profile update kar!"</div>
+      <div class="problem">{{ jugaad.problem.title }}  Problem: {{ jugaad.problem.description }}</div>
+      <div class="solution">💡 Jugaad: {{ jugaad.content }}</div>
       <div class="reactions">
-        <button>😂 Funny (40)</button>
-        <button>💡 Genius (28)</button>
-        <button>👍 Agree (35)</button>
+        <button>😂 Funny ({{ jugaad.funny_count }})</button>
+        <button>💡 Genius ({{ jugaad.genius_count }})</button>
+        <button>👍 Agree ({{ jugaad.agree_count }})</button>
       </div>
     </div>
-
-    <div class="card">
-      <div class="problem">👖 Problem: "Jeans me chewing gum chipak gayi"</div>
-      <div class="solution">💡 Jugaad: "Ice maar bhai! Thanda kar, gum hard hoga aur nikal jaayega!"</div>
-      <div class="reactions">
-        <button>💡 Genius (58)</button>
-        <button>👍 Agree (39)</button>
-        <button>❌ Bakwaas (3)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="problem">☕ Problem: "Subah uth nahi paata alarm se"</div>
-      <div class="solution">💡 Jugaad: "Phone ko balti me rakh do. Budget waterfall alarm ban gaya 😂"</div>
-      <div class="reactions">
-        <button>😂 Funny (72)</button>
-        <button>💡 Genius (50)</button>
-        <button>❌ Bakwaas (1)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="problem">📱 Problem: "Phone ka charger bhool gaya"</div>
-      <div class="solution">💡 Jugaad: "WhatsApp Web chalao. Dusre ke phone se OTP le lo. Chill!"</div>
-      <div class="reactions">
-        <button>👍 Agree (66)</button>
-        <button>😂 Funny (35)</button>
-        <button>💡 Genius (44)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="problem">👔 Problem: "Interview se pehle button tut gaya!"</div>
-      <div class="solution">💡 Jugaad: "Stapler use kar bhai. Confidence rakho, koi pakad nahi paayega!"</div>
-      <div class="reactions">
-        <button>💡 Genius (99)</button>
-        <button>👍 Agree (70)</button>
-        <button>😂 Funny (47)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="problem">🧻 Problem: "Toilet ka flush nahi chal raha!"</div>
-      <div class="solution">💡 Jugaad: "Do mug paani maaro, budget flush ho gaya bhai!"</div>
-      <div class="reactions">
-        <button>😂 Funny (50)</button>
-        <button>💡 Genius (20)</button>
-        <button>❌ Bakwaas (4)</button>
-      </div>
-    </div>
-
+    {% empty %}
+    <p style="text-align: center;">No Jugaads posted yet 🥲</p>
+    {% endfor %}
   </div>
+
 
   <footer>
     Made in Hostel | Coded with 😂 by Vishal Bhai
